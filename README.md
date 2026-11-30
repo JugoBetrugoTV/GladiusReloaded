@@ -13,6 +13,9 @@ TOCs.
 Install the complete `GladiusReloaded` folder in the selected client's
 `Interface/AddOns` directory.
 
+Downloads: [GitHub releases](https://github.com/JugoBetrugoTV/GladiusReloaded/releases)
+and [Wago.io](https://addons.wago.io/addons/ZKbqny61).
+
 ## Implemented modules
 
 - secure arena frames with left-click target and right-click focus
@@ -923,5 +926,7 @@ Version 0.75.1: Makes the class and specialization of the opponents show up in t
 Version 0.75.2: Fixes the empty health bars and the question marks that stayed in the preparation room and after the gates opened. Two separate faults. First, the opponents' units can already exist behind closed gates, with a health that says nothing yet, so the health bar was drawn empty while the power bar next to it was full; as in sArena the bar is now full for as long as the gates are shut (the match state is asked every half second, not only when an event arrives, so a missed event cannot leave the bars full for a whole match). Second, the client's specialization helper was read through spelled-out key names taken from another addon, so a client that names a field differently gave no icon and no name and no error. The icon and the name are now found by what the field means (the first key that contains icon, or spec and name, and is not a role or border), and the keys of the table are listed once in chat when the class of the opponents is still unknown after five seconds, so the next fix does not need to guess.
 
 Version 0.75.3: Fixes the health display in a running match, where the bars stayed full and the percentage stayed empty. The health value is no longer held back by a guess about the gates: being in combat, or the client reporting the match as engaged, now settles that the gates are open, and the match state counts only the states before the fight as preparation, so the end of a match (or the break between two Solo Shuffle rounds) no longer turns the rows back into full placeholder bars. The rows are also read again when the fight starts (at once, after 0.3 and after 1.5 seconds, because the arena units can still be missing in the first instant) and once per second during a match, so a row that was drawn full behind the gates and is never damaged still gets its number, and a missed event can no longer leave a stale bar. If the client's percentage does not work, the health is shown abbreviated instead of leaving the text empty, and a unit that is gone for a moment (stealth) keeps its last values instead of dropping to 0%. New command /gr hpdebug prints the match state, the gate flags, the unit's health values (only named as secret, never shown) and which route wrote the text, per opponent. Names in other alphabets (Cyrillic, Chinese, Korean) were drawn as empty boxes even with the fallback font; they now use the game's shadowed font family, which carries those alphabets.
+
+Version 0.75.4: Distribution moves to GitHub releases and Wago.io. The TOC files now carry the Wago project id and the project website, and a release workflow builds the package from a version tag, publishes the GitHub release and uploads it to Wago. The addon itself is unchanged.
 
 :P

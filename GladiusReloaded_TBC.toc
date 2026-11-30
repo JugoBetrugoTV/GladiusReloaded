@@ -2,8 +2,8 @@
 ## Title: Gladius Reloaded
 ## Notes: Modular cross-version arena frames and PvP tracking.
 ## Author: Gladius Reloaded Team
-## Version: 0.75.3
-## X-Release-Date: 2026-10-30
+## Version: 0.75.4
+## X-Release-Date: 2026-11-30
 ## IconTexture: Interface\AddOns\GladiusReloaded\Media\GladiusReloadedIcon.tga
 ## OptionalDeps: Ace3, LibSharedMedia-3.0, LibCustomGlow-1.0
 ## X-Embeds: AceDB-3.0, AceDBOptions-3.0, AceGUI-3.0, AceConfig-3.0, DRList-1.0, LibDataBroker-1.1
@@ -12,6 +12,8 @@
 ## AddonCompartmentFuncOnLeave: GladiusReloaded_OnAddonCompartmentLeave
 ## SavedVariables: GladiusReloadedDB, GladiusCoreDB
 ## X-Category: PvP
+## X-Website: https://github.com/JugoBetrugoTV/GladiusReloaded
+## X-Wago-ID: ZKbqny61
 
 Core.lua
 Utils.lua
