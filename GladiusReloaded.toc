@@ -2,7 +2,7 @@
 ## Title: Gladius Reloaded
 ## Notes: Modular cross-version arena frames and PvP tracking.
 ## Author: Gladius Reloaded Team
-## Version: 0.75.4
+## Version: 0.75.5
 ## X-Release-Date: 2026-11-30
 ## IconTexture: Interface\AddOns\GladiusReloaded\Media\GladiusReloadedIcon.tga
 ## AddonCompartmentFunc: GladiusReloaded_OnAddonCompartmentClick

@@ -20,8 +20,6 @@ local type = type
 Lib.L = {}
 
 -------------------------------------------------------------------------------
--- See CurseForge localization page if you'd like to help translate:
--- https://www.curseforge.com/wow/addons/drlist-1-0/localization
 local L = Lib.L
 L["DISARMS"] = "Disarms"
 L["DISORIENTS"] = "Disorients"
