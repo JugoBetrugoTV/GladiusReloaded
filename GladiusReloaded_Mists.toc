@@ -1,0 +1,55 @@
+## Interface: 50504
+## Title: Gladius Reloaded
+## Notes: Modular cross-version arena frames and PvP tracking.
+## Author: Gladius Reloaded Team
+## Version: 0.75.3
+## X-Release-Date: 2026-10-30
+## IconTexture: Interface\AddOns\GladiusReloaded\Media\GladiusReloadedIcon.tga
+## OptionalDeps: Ace3, LibSharedMedia-3.0, LibCustomGlow-1.0
+## X-Embeds: AceDB-3.0, AceDBOptions-3.0, AceGUI-3.0, AceConfig-3.0, DRList-1.0, LibDataBroker-1.1
+## AddonCompartmentFunc: GladiusReloaded_OnAddonCompartmentClick
+## AddonCompartmentFuncOnEnter: GladiusReloaded_OnAddonCompartmentEnter
+## AddonCompartmentFuncOnLeave: GladiusReloaded_OnAddonCompartmentLeave
+## SavedVariables: GladiusReloadedDB, GladiusCoreDB
+## X-Category: PvP
+
+Core.lua
+Utils.lua
+API.lua
+Events.lua
+Embeds.xml
+Config.lua
+Data/Spells.lua
+Data/DiminishingReturns.lua
+ArenaState.lua
+UI.lua
+Modules/ArenaFrames.lua
+Modules/ConflictCheck.lua
+Modules/BlizzardFrames.lua
+Modules/PrepReload.lua
+Modules/Absorbs.lua
+Modules/CastBar.lua
+Modules/DRTracker.lua
+Modules/Trinket.lua
+Modules/Racials.lua
+Modules/Dispels.lua
+Modules/Buffs.lua
+Modules/Debuffs.lua
+Modules/Target.lua
+Modules/Focus.lua
+Modules/OpponentStatus.lua
+Modules/Widgets.lua
+Modules/AuraOverlay.lua
+Modules/PartySupport.lua
+Modules/ArenaNameplates.lua
+Modules/TabTarget.lua
+Modules/Shadowsight.lua
+Modules/Range.lua
+Modules/Spec.lua
+Modules/InterruptLockout.lua
+Modules/Announcements.lua
+Modules/Profiles.lua
+Modules/TestMode.lua
+Modules/Launcher.lua
+Modules/OptionsTheme.lua
+Modules/Options.lua

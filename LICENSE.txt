@@ -1,0 +1,23 @@
+Gladius Reloaded
+
+Copyright (c) 2026 Gladius Reloaded Team
+
+All rights reserved.
+
+This addon's own source code and data files may not be copied, modified,
+redistributed or used in other projects without explicit prior written
+permission from the author.
+
+
+Bundled third-party libraries
+-----------------------------
+
+The Libs directory contains third-party libraries that are redistributed
+unmodified and remain the property of their respective authors:
+
+  Ace3
+    See Libs/ACE3_LICENSE.txt for the applicable terms.
+
+  DRList-1.0 - Copyright (c) 2025 Wardz - MIT License
+    Diminishing returns categorisation, https://github.com/wardz/DRList-1.0/
+    See Libs/DRList-1.0/LICENSE.txt for the full license text.

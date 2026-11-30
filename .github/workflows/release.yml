@@ -1,0 +1,43 @@
+name: Release
+
+# Push a tag such as v0.75.4 and this builds the addon zip, attaches it to a
+# GitHub release and uploads it to Wago.io.
+#
+# Wago needs two things, both optional until you want the upload:
+#   - "## X-Wago-ID: <id>" in every .toc file (the id is on the project's Wago page)
+#   - a repository secret named WAGO_API_TOKEN (Wago account -> API key)
+# Without them the packager skips Wago and still publishes the GitHub release.
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+      WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Tag must match the version in every TOC
+        run: |
+          wanted="${GITHUB_REF_NAME#v}"
+          status=0
+          for toc in *.toc; do
+            found="$(grep -m1 '^## Version:' "$toc" | sed 's/^## Version:[[:space:]]*//' | tr -d '\r')"
+            if [ "$found" != "$wanted" ]; then
+              echo "::error file=$toc::$toc says version '$found', the tag says '$wanted'"
+              status=1
+            fi
+          done
+          exit $status
+
+      - uses: BigWigsMods/packager@v2
