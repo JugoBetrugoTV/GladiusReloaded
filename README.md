@@ -929,6 +929,8 @@ Version 0.75.3: Fixes the health display in a running match, where the bars stay
 
 Version 0.75.4: Distribution moves to GitHub releases and Wago.io. The TOC files now carry the Wago project id and the project website, and a release workflow builds the package from a version tag, publishes the GitHub release and uploads it to Wago. The addon itself is unchanged.
 
-Version 0.75.5: Removes the last CurseForge reference, a translation link in a comment of the embedded DRList library. The addon itself is unchanged.
+Version 0.75.5: Removed a leftover download-site link from a comment of the embedded DRList library. The addon itself is unchanged.
+
+Version 0.75.6: Rewords the previous changelog entry. The addon itself is unchanged.
 
 :P
