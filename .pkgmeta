@@ -3,3 +3,4 @@ package-as: GladiusReloaded
 ignore:
   - .github
   - .gitignore
+  - .previews

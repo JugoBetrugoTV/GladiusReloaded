@@ -6,7 +6,7 @@ TOCs.
 
 ## Client files
 
-- `GladiusReloaded.toc`: Retail
+- `GladiusReloaded_Mainline.toc`: Retail
 - `GladiusReloaded_Mists.toc`: Mists of Pandaria Classic
 - `GladiusReloaded_TBC.toc`: Burning Crusade Anniversary
 
@@ -932,5 +932,7 @@ Version 0.75.4: Distribution moves to GitHub releases and Wago.io. The TOC files
 Version 0.75.5: Removed a leftover download-site link from a comment of the embedded DRList library. The addon itself is unchanged.
 
 Version 0.75.6: Rewords the previous changelog entry. The addon itself is unchanged.
+
+Version 0.75.7: Prepares the addon for the WowUp Hub. The Retail TOC is now named GladiusReloaded_Mainline.toc, like the Mists and TBC ones. The addon itself is unchanged.
 
 :P

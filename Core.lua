@@ -5,7 +5,7 @@ _G.GladiusReloaded = GC
 
 GC.name = addonName or "GladiusReloaded"
 GC.displayName = "Gladius Reloaded"
-GC.version = "0.75.6"
+GC.version = "0.75.7"
 GC.modules = GC.modules or {}
 GC.moduleOrder = GC.moduleOrder or {}
 GC.enabled = false
