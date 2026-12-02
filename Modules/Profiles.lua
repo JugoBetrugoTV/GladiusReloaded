@@ -194,5 +194,72 @@ function Profiles:ApplyActive()
     GC.Events:Fire("GLADIUSRELOADED_PROFILE_APPLIED", GC.Config.db.profileKey)
 end
 
+-- Built-in arrangements. Each one sets sizes and spacing for the rows and the
+-- icons around them and nothing else: colours, fonts, the position of the first
+-- row and every switch stay as the player chose them. All values lie inside the
+-- ranges Config enforces, so a preset can never store something invalid.
+Profiles.presets = {
+    { key = "classic", name = "Classic",
+        description = "The default arrangement: class icon and power bar in the row, trinket, racial and dispel icons on its right.",
+        values = {
+            { "frames.width", 168 }, { "frames.height", 44 }, { "frames.spacing", 22 },
+            { "frames.showClassIcon", true }, { "frames.showPower", true }, { "frames.powerHeight", 9 },
+            { "frames.nameSize", 12 }, { "frames.healthTextSize", 11 },
+            { "castbar.height", 12 }, { "buffs.iconSize", 17 }, { "debuffs.iconSize", 17 },
+            { "trinket.iconSize", 40 }, { "racials.iconSize", 32 }, { "dispels.iconSize", 28 },
+            { "dr.iconSize", 30 }, { "dr.fontSize", 14 },
+        } },
+    { key = "compact", name = "Compact",
+        description = "Smaller rows and icons placed closer together, for crowded screens.",
+        values = {
+            { "frames.width", 140 }, { "frames.height", 34 }, { "frames.spacing", 10 },
+            { "frames.showClassIcon", true }, { "frames.showPower", true }, { "frames.powerHeight", 6 },
+            { "frames.nameSize", 10 }, { "frames.healthTextSize", 9 },
+            { "castbar.height", 10 }, { "buffs.iconSize", 14 }, { "debuffs.iconSize", 14 },
+            { "trinket.iconSize", 30 }, { "racials.iconSize", 26 }, { "dispels.iconSize", 24 },
+            { "dr.iconSize", 24 }, { "dr.fontSize", 12 },
+        } },
+    { key = "large", name = "Large",
+        description = "Bigger rows, text and icons that are easy to read at a glance.",
+        values = {
+            { "frames.width", 220 }, { "frames.height", 56 }, { "frames.spacing", 28 },
+            { "frames.showClassIcon", true }, { "frames.showPower", true }, { "frames.powerHeight", 12 },
+            { "frames.nameSize", 14 }, { "frames.healthTextSize", 13 },
+            { "castbar.height", 16 }, { "buffs.iconSize", 22 }, { "debuffs.iconSize", 22 },
+            { "trinket.iconSize", 48 }, { "racials.iconSize", 38 }, { "dispels.iconSize", 32 },
+            { "dr.iconSize", 38 }, { "dr.fontSize", 16 },
+        } },
+    { key = "minimal", name = "Minimal",
+        description = "Thin rows with only the health bar: no class icon and no power bar.",
+        values = {
+            { "frames.width", 150 }, { "frames.height", 28 }, { "frames.spacing", 8 },
+            { "frames.showClassIcon", false }, { "frames.showPower", false },
+            { "frames.nameSize", 10 }, { "frames.healthTextSize", 9 },
+            { "castbar.height", 8 }, { "buffs.iconSize", 14 }, { "debuffs.iconSize", 14 },
+            { "trinket.iconSize", 28 }, { "racials.iconSize", 24 }, { "dispels.iconSize", 22 },
+            { "dr.iconSize", 24 }, { "dr.fontSize", 12 },
+        } },
+}
+
+function Profiles:GetPreset(key)
+    for index = 1, #self.presets do
+        if self.presets[index].key == key then return self.presets[index] end
+    end
+end
+
+-- Stores a backup of the active profile first, so a preset can always be undone
+-- from the backup list, then writes the values one by one through Config:Set.
+function Profiles:ApplyPreset(key)
+    local preset = self:GetPreset(key)
+    if not preset then return nil, "unknown preset" end
+    self:Backup("before preset " .. preset.name)
+    for index = 1, #preset.values do
+        local entry = preset.values[index]
+        GC.Config:Set(entry[1], entry[2])
+    end
+    self:ApplyActive()
+    return preset.name
+end
+
 function Profiles:OnEnable() end
 function Profiles:OnDisable() end

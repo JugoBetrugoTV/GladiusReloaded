@@ -8,6 +8,7 @@ local COMMUNITY_DISCORD = "discord.gg/rv2BsbE"
 local TWITCH_CHANNEL = "twitch.tv/JugoBetrugoTV"
 
 local CHANGELOG = {
+    { "0.76.0", "New: layout presets (Classic, Compact, Large, Minimal) under Profiles. A preset sets the size and spacing of the rows and the icons around them in one click, in the way the other arena addons ship layouts. Colours, fonts, the position of the first row and all switches stay as they are, and a backup of the active profile is stored first so a preset can be undone from the backup list. Every value lies inside the limits the settings already enforce." },
     { "0.75.8", "The README now links the Wago page by its readable address. No change to the addon itself." },
     { "0.75.7", "Prepares the addon for the WowUp Hub: the Retail TOC is now named GladiusReloaded_Mainline.toc, like the Mists and TBC ones. No change to the addon itself." },
     { "0.75.6", "Reworded the previous changelog entry. No change to the addon itself." },
@@ -312,6 +313,19 @@ function Options:BuildOptions()
     }
     for _, key in ipairs({ "global", "realm", "character", "duplicate", "reset" }) do
         profileOptions.args.quickProfiles.args[key].relWidth = 0.49
+    end
+    profileOptions.args.presets = {
+        type = "group", name = "Layout presets", inline = true, order = 2,
+        args = {
+            intro = Description("Sets the size and spacing of the rows and the icons around them. Colours, fonts, the position of the first row and your switches stay as they are. A backup of the active profile is stored first.", 0),
+        },
+    }
+    for index, preset in ipairs(GC:GetModule("Profiles").presets) do
+        profileOptions.args.presets.args[preset.key] = Execute(preset.name, index, function()
+            local name = GC:GetModule("Profiles"):ApplyPreset(preset.key)
+            if name then GC:Print("Applied the " .. name .. " layout preset. The previous settings are in the backup list.") end
+        end, preset.description)
+        profileOptions.args.presets.args[preset.key].relWidth = 0.24
     end
     profileOptions.args.transfer = {
         type = "group", name = "Import, export and backups", inline = true, order = 90,

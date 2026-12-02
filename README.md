@@ -27,7 +27,7 @@ and [Wago.io](https://addons.wago.io/addons/gladius-reloaded).
 - chat announcements for enemies, specs, drinking, low health and resurrects
 - important buffs and crowd-control/dispel debuffs
 - target, focus, range, specialization and healer indicators
-- safe AceDB profiles, import/export, backups and migration from `GladiusCoreDB`
+- safe AceDB profiles, layout presets, import/export, backups and migration from `GladiusCoreDB`
 - test mode and a fully AceConfig/AceGUI-based configuration window
 
 ## Commands
@@ -936,5 +936,7 @@ Version 0.75.6: Rewords the previous changelog entry. The addon itself is unchan
 Version 0.75.7: Prepares the addon for the WowUp Hub. The Retail TOC is now named GladiusReloaded_Mainline.toc, like the Mists and TBC ones. The addon itself is unchanged.
 
 Version 0.75.8: The README now links the Wago page by its readable address. The addon itself is unchanged.
+
+Version 0.76.0: New layout presets under Profiles: Classic, Compact, Large and Minimal. A preset sets the size and spacing of the rows and the icons around them in one click. Colours, fonts, the position of the first row and all switches stay as they are, and a backup of the active profile is stored first, so a preset can be undone from the backup list.
 
 :P
