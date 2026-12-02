@@ -941,4 +941,6 @@ Version 0.76.0: New layout presets under Profiles: Classic, Compact, Large and M
 
 Version 0.77.0: Translations. The settings window, its buttons, tooltips and the messages it prints are now available in German; every other client language keeps English. The language follows the game client, and any text without a translation is shown in English. Translations live in the Locales folder, one file per language (GC:RegisterLocale with English text as key), so further languages can be added without touching the code.
 
+Version 0.78.0: French and Spanish translations of the settings window, its buttons, tooltips and messages. Spanish is also used for the Latin American client. Like the German one they follow the game client language, and any text without a translation stays English.
+
 :P

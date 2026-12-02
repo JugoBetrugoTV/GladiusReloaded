@@ -1,9 +1,12 @@
 ## Interface: 120105, 120100
 ## Title: Gladius Reloaded
 ## Notes: Modular cross-version arena frames and PvP tracking.
+## Notes-esES: Marcos de arena modulares y seguimiento JcJ para varias versiones del juego.
+## Notes-esMX: Marcos de arena modulares y seguimiento JcJ para varias versiones del juego.
+## Notes-frFR: Cadres d'arène modulaires et suivi JcJ pour plusieurs versions du jeu.
 ## Notes-deDE: Modulare Arena-Frames und PvP-Verfolgung für mehrere Spielversionen.
 ## Author: Gladius Reloaded Team
-## Version: 0.77.0
+## Version: 0.78.0
 ## X-Release-Date: 2026-12-02
 ## IconTexture: Interface\AddOns\GladiusReloaded\Media\GladiusReloadedIcon.tga
 ## AddonCompartmentFunc: GladiusReloaded_OnAddonCompartmentClick
@@ -20,6 +23,8 @@ Core.lua
 Utils.lua
 Locales\Locale.lua
 Locales\deDE.lua
+Locales\frFR.lua
+Locales\esES.lua
 API.lua
 Events.lua
 Embeds.xml

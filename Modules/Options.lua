@@ -8,6 +8,7 @@ local COMMUNITY_DISCORD = "discord.gg/rv2BsbE"
 local TWITCH_CHANNEL = "twitch.tv/JugoBetrugoTV"
 
 local CHANGELOG = {
+    { "0.78.0", "New: French and Spanish translations of the settings window, its buttons, tooltips and messages. Spanish is also used for the Latin American client. Like the German one they follow the game client language, and any text without a translation stays English." },
     { "0.77.0", "New: translations. The settings window, its buttons, tooltips and the messages it prints are now available in German; every other client language keeps English. The language follows the game client, and any text without a translation is shown in English. Translations live in the Locales folder, one file per language, so further languages can be added without touching the code." },
     { "0.76.0", "New: layout presets (Classic, Compact, Large, Minimal) under Profiles. A preset sets the size and spacing of the rows and the icons around them in one click, in the way the other arena addons ship layouts. Colours, fonts, the position of the first row and all switches stay as they are, and a backup of the active profile is stored first so a preset can be undone from the backup list. Every value lies inside the limits the settings already enforce." },
     { "0.75.8", "The README now links the Wago page by its readable address. No change to the addon itself." },
