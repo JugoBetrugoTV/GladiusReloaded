@@ -8,6 +8,7 @@ local COMMUNITY_DISCORD = "discord.gg/rv2BsbE"
 local TWITCH_CHANNEL = "twitch.tv/JugoBetrugoTV"
 
 local CHANGELOG = {
+    { "0.77.0", "New: translations. The settings window, its buttons, tooltips and the messages it prints are now available in German; every other client language keeps English. The language follows the game client, and any text without a translation is shown in English. Translations live in the Locales folder, one file per language, so further languages can be added without touching the code." },
     { "0.76.0", "New: layout presets (Classic, Compact, Large, Minimal) under Profiles. A preset sets the size and spacing of the rows and the icons around them in one click, in the way the other arena addons ship layouts. Colours, fonts, the position of the first row and all switches stay as they are, and a backup of the active profile is stored first so a preset can be undone from the backup list. Every value lies inside the limits the settings already enforce." },
     { "0.75.8", "The README now links the Wago page by its readable address. No change to the addon itself." },
     { "0.75.7", "Prepares the addon for the WowUp Hub: the Retail TOC is now named GladiusReloaded_Mainline.toc, like the Mists and TBC ones. No change to the addon itself." },
@@ -323,7 +324,7 @@ function Options:BuildOptions()
     for index, preset in ipairs(GC:GetModule("Profiles").presets) do
         profileOptions.args.presets.args[preset.key] = Execute(preset.name, index, function()
             local name = GC:GetModule("Profiles"):ApplyPreset(preset.key)
-            if name then GC:Print("Applied the " .. name .. " layout preset. The previous settings are in the backup list.") end
+            if name then GC:Print(GC.L["Applied the "] .. GC.L[name] .. GC.L[" layout preset. The previous settings are in the backup list."]) end
         end, preset.description)
         profileOptions.args.presets.args[preset.key].relWidth = 0.24
     end
@@ -350,9 +351,9 @@ function Options:BuildOptions()
                 local name, importError = GC:GetModule("Profiles"):Import(self.importText or "")
                 if name then
                     self.importText = ""
-                    GC:Print("Imported profile: " .. name)
+                    GC:Print(GC.L["Imported profile: "] .. name)
                 else
-                    GC:Print("Import failed: " .. tostring(importError))
+                    GC:Print(GC.L["Import failed: "] .. tostring(importError))
                 end
             end, "Imports profile data without executing Lua code."),
         },
@@ -371,7 +372,7 @@ function Options:BuildOptions()
         diagnosticsHeader = Header("Diagnostics", 20),
         debug = Toggle("Debug output", "advanced.debug", 21),
         secret = Description("Retail protected-value safeguards are always enabled. Ace3 provides the configuration, widgets and profile database.", 22),
-        version = Description("Installed version: " .. GC.version .. "  |  Client project: " .. tostring(GC.API.project), 23),
+        version = Description(GC.L["Installed version: "] .. GC.version .. GC.L["  |  Client project: "] .. tostring(GC.API.project), 23),
         changelogHeader = Header("Changelog", 30),
         changelog = {
             type = "input", name = "Release history", order = 31, multiline = 26, width = "full",
@@ -765,6 +766,7 @@ function Options:BuildOptions()
     for key, icon in pairs(PAGE_ICONS) do
         if options.args[key] then options.args[key].icon = icon end
     end
+    GC.L:LocalizeTree(options)
     -- Every control is built from the settings window's own widget types, which
     -- live in a pool no other addon draws from; see OptionsTheme.
     if GC.OptionsTheme and GC.OptionsTheme.RegisterControls then
@@ -808,7 +810,7 @@ end
 -- change rebuilds the same page without any help from here.
 function Options:Open(category)
     if InCombatLockdown() then
-        GC:Print("Configuration cannot be opened during combat.")
+        GC:Print(GC.L["Configuration cannot be opened during combat."])
         return
     end
     local dialog = LibStub("AceConfigDialog-3.0")

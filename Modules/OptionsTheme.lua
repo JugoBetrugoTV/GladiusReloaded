@@ -617,7 +617,7 @@ function Theme:RefreshPreviewState(active)
     self.previewActive = active and true or false
     if not self.previewButtons then return end
     for button in pairs(self.previewButtons) do
-        button.text:SetText(self.previewActive and "PREVIEW ON" or "PREVIEW")
+        button.text:SetText(GC.L[self.previewActive and "PREVIEW ON" or "PREVIEW"])
         button._grBaseColor = self.previewActive and COLORS.accentMuted or COLORS.panelRaised
         button._grBorderColor = self.previewActive and COLORS.accent or COLORS.borderSoft
         SetColor(button._grBackground, button._grBaseColor)
@@ -651,7 +651,7 @@ function Theme:RegisterContainer()
             widget.content.height = math.max(0, height - 160)
         end,
         SetTitle = function(widget, title)
-            widget.title:SetText(string.upper(title or GC.displayName))
+            widget.title:SetText(GC.L:Upper(title or GC.displayName))
         end,
         SetStatusText = function(widget, text)
             widget.statusText:SetText(text or "")
@@ -670,7 +670,7 @@ function Theme:RegisterContainer()
                     widget.navButtons[index] = button
                 end
                 button.key = entry.key
-                button.label:SetText(string.upper(entry.name))
+                button.label:SetText(GC.L:Upper(entry.name))
                 button.icon:SetTexture(entry.icon or "Interface\\Icons\\INV_Misc_QuestionMark")
                 button:Show()
             end
@@ -755,7 +755,7 @@ function Theme:RegisterContainer()
         local subtitle = header:CreateFontString(nil, "OVERLAY")
         subtitle:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 1, -6)
         SetFont(subtitle, 10, COLORS.muted)
-        subtitle:SetText("ARENA FRAME CONFIGURATION")
+        subtitle:SetText(GC.L["ARENA FRAME CONFIGURATION"])
 
         local close = CreateWindowButton(header, 42, "X")
         close:SetPoint("RIGHT", -16, 0)
@@ -777,7 +777,7 @@ function Theme:RegisterContainer()
         local lock = CreateWindowButton(header, 96, "LOCKED")
         lock:SetPoint("RIGHT", preview, "LEFT", -8, 0)
         local function RefreshLockText()
-            lock.text:SetText(GC.Config:Get("general.locked") and "LOCKED" or "UNLOCKED")
+            lock.text:SetText(GC.L[GC.Config:Get("general.locked") and "LOCKED" or "UNLOCKED"])
         end
         lock:SetScript("OnShow", RefreshLockText)
         lock:SetScript("OnClick", function()

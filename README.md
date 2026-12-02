@@ -939,4 +939,6 @@ Version 0.75.8: The README now links the Wago page by its readable address. The 
 
 Version 0.76.0: New layout presets under Profiles: Classic, Compact, Large and Minimal. A preset sets the size and spacing of the rows and the icons around them in one click. Colours, fonts, the position of the first row and all switches stay as they are, and a backup of the active profile is stored first, so a preset can be undone from the backup list.
 
+Version 0.77.0: Translations. The settings window, its buttons, tooltips and the messages it prints are now available in German; every other client language keeps English. The language follows the game client, and any text without a translation is shown in English. Translations live in the Locales folder, one file per language (GC:RegisterLocale with English text as key), so further languages can be added without touching the code.
+
 :P
