@@ -14,7 +14,7 @@ Install the complete `GladiusReloaded` folder in the selected client's
 `Interface/AddOns` directory.
 
 Downloads: [GitHub releases](https://github.com/JugoBetrugoTV/GladiusReloaded/releases)
-and [Wago.io](https://addons.wago.io/addons/ZKbqny61).
+and [Wago.io](https://addons.wago.io/addons/gladius-reloaded).
 
 ## Implemented modules
 
@@ -934,5 +934,7 @@ Version 0.75.5: Removed a leftover download-site link from a comment of the embe
 Version 0.75.6: Rewords the previous changelog entry. The addon itself is unchanged.
 
 Version 0.75.7: Prepares the addon for the WowUp Hub. The Retail TOC is now named GladiusReloaded_Mainline.toc, like the Mists and TBC ones. The addon itself is unchanged.
+
+Version 0.75.8: The README now links the Wago page by its readable address. The addon itself is unchanged.
 
 :P

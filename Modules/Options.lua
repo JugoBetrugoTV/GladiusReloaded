@@ -8,6 +8,7 @@ local COMMUNITY_DISCORD = "discord.gg/rv2BsbE"
 local TWITCH_CHANNEL = "twitch.tv/JugoBetrugoTV"
 
 local CHANGELOG = {
+    { "0.75.8", "The README now links the Wago page by its readable address. No change to the addon itself." },
     { "0.75.7", "Prepares the addon for the WowUp Hub: the Retail TOC is now named GladiusReloaded_Mainline.toc, like the Mists and TBC ones. No change to the addon itself." },
     { "0.75.6", "Reworded the previous changelog entry. No change to the addon itself." },
     { "0.75.5", "Removed a leftover download-site link from a comment of the embedded DRList library. No change to the addon itself." },
